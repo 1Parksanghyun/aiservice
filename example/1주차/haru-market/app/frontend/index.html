@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하루마켓 고객센터</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --green:#16a34a; --green-dark:#15803d; --bg:#f4f6f4;
+    --ink:#1c1c1c; --sub:#6b7280; --line:#e5e7eb;
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:'Pretendard','Apple SD Gothic Neo',sans-serif; background:var(--bg); color:var(--ink);
+         display:flex; justify-content:center; min-height:100vh; }
+  .phone { width:100%; max-width:430px; background:#fff; display:flex; flex-direction:column;
+           height:100vh; box-shadow:0 0 24px rgba(0,0,0,.08); }
+
+  header { background:var(--green); color:#fff; padding:14px 18px; display:flex; align-items:center; gap:10px; }
+  .logo { width:34px; height:34px; border-radius:9px; background:#fff; color:var(--green);
+          font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  header .t { font-weight:700; font-size:15px; }
+  header .s { font-size:11px; opacity:.85; }
+  header .close { margin-left:auto; font-size:20px; line-height:1; opacity:.9; }
+  .who { background:#f0fdf4; color:var(--green-dark); font-size:11.5px; text-align:center;
+         padding:6px 12px; border-bottom:1px solid var(--line); }
+  .who b { font-weight:700; }
+  .dot { width:7px; height:7px; border-radius:50%; background:#7CFC98; display:inline-block; margin-right:4px; }
+
+  #chat { flex:1; overflow-y:auto; padding:16px 14px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:82%; padding:10px 13px; border-radius:14px; font-size:13.5px; line-height:1.55; white-space:pre-wrap; }
+  .bot  { background:#f1f5f1; border-top-left-radius:4px; align-self:flex-start; }
+  .user { background:var(--green); color:#fff; border-top-right-radius:4px; align-self:flex-end; }
+  .trace { align-self:flex-start; font-size:11.5px; color:var(--sub); background:#fbfcfb;
+           border:1px dashed var(--line); border-radius:8px; padding:6px 10px; }
+  .trace b { color:var(--green-dark); }
+  .date { align-self:center; font-size:11.5px; color:var(--sub); background:#f1f3f5;
+          border-radius:999px; padding:4px 14px; }
+  .time { font-size:10.5px; color:#9ca3af; margin-top:-6px; }
+  .time.l { align-self:flex-start; } .time.r { align-self:flex-end; }
+  .msg strong { font-weight:700; }
+
+  .quick { display:flex; gap:6px; padding:8px 12px; overflow-x:auto; border-top:1px solid var(--line); }
+  .quick button { flex-shrink:0; font-size:12px; padding:7px 12px; border-radius:999px;
+                  border:1px solid var(--green); background:#fff; color:var(--green-dark); cursor:pointer; }
+  .quick button:hover { background:#f0fdf4; }
+
+  form { display:flex; gap:8px; padding:10px 12px 14px; border-top:1px solid var(--line); }
+  input { flex:1; border:1.5px solid var(--line); border-radius:12px; padding:11px 14px; font-size:14px; outline:none; }
+  input:focus { border-color:var(--green); }
+  form button { background:var(--green); color:#fff; border:none; border-radius:12px;
+                padding:0 18px; font-size:14px; font-weight:700; cursor:pointer; }
+  form button:disabled { opacity:.5; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="logo">하루</div>
+    <div>
+      <div class="t">하루마켓 고객센터</div>
+      <div class="s"><span class="dot"></span>AI 상담원 '하루' · 주문·상품·정책 상담</div>
+    </div>
+    <div class="close" aria-hidden="true">×</div>
+  </header>
+  <div class="who" id="who">시연 고객으로 로그인되어 있습니다</div>
+
+  <div id="chat">
+    <div class="date" id="today"></div>
+    <div class="msg bot">안녕하세요, 하루마켓 AI 상담원 하루입니다.
+주문 조회, 반품·환불 안내, 상품 문의 모두 채팅으로 도와드릴 수 있어요.</div>
+    <div class="time l" id="hello-time"></div>
+  </div>
+
+  <div class="quick">
+    <button onclick="quick('제 최근 주문 배송 어디까지 왔어요?')">배송 조회</button>
+    <button onclick="quick('단순 변심 반품 배송비 얼마예요?')">반품 안내</button>
+    <button onclick="quick('최근 주문 반품하고 싶은데 배송비 포함해서 알려주세요')">반품 접수</button>
+    <button onclick="quick('상담원 연결해 주세요')">상담원 연결</button>
+  </div>
+
+  <form id="form">
+    <input id="input" placeholder="문의 내용을 입력해 주세요" autocomplete="off">
+    <button id="send" type="submit">전송</button>
+  </form>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const form = document.getElementById("form");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const sessionId = "web-" + Math.random().toString(36).slice(2, 10);
+
+function now() {
+  return new Date().toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
+}
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "short" });
+document.getElementById("hello-time").textContent = now();
+
+// 답변 글자를 화면에 넣는다. **굵게** 만 굵은 글씨로 바꾸고 나머지는 글자 그대로 둔다.
+function render(div, text) {
+  text.split(/(\*\*[^*]+\*\*)/).forEach((part) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const strong = document.createElement("strong");
+      strong.textContent = part.slice(2, -2);
+      div.appendChild(strong);
+    } else if (part) {
+      div.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
+function add(cls, text) {
+  const div = document.createElement("div");
+  div.className = cls;
+  if (cls === "msg bot") render(div, text); else div.textContent = text;
+  chat.appendChild(div);
+  if (cls.startsWith("msg")) {                 // 말풍선 아래에 시각을 붙인다
+    const time = document.createElement("div");
+    time.className = "time " + (cls === "msg user" ? "r" : "l");
+    time.textContent = now();
+    chat.appendChild(time);
+  }
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+// 위임 과정 한 줄: 전문 에이전트 이름을 굵게, 뒤에 진행 문구를 붙인다.
+const DONE = { "주문조회 에이전트": "주문 정보를 확인했어요",
+               "정책안내 에이전트": "규정을 찾았어요",
+               "요청처리 에이전트": "요청을 처리했어요" };
+function trace(agent, label) {
+  const div = document.createElement("div");
+  div.className = "trace";
+  const b = document.createElement("b");
+  b.textContent = agent;
+  div.append(b, "가 " + label);
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+function finish(step) {                        // "확인하고 있어요…" → "확인했어요"
+  if (!step) return;
+  step.div.lastChild.textContent = "가 " + (DONE[step.agent] || "확인했어요");
+}
+
+// 이 시연은 회원가입·로그인 없이 서버에 정해 둔 고객 한 명으로 상담한다.
+// 그 고객이 누구인지 서버에 물어 머리글 아래에 표시한다.
+fetch("/api/health").then((r) => r.json()).then((h) => {
+  const who = document.getElementById("who");
+  who.textContent = "";
+  const b = document.createElement("b");
+  b.textContent = h.customer;
+  who.append("시연 고객 ", b, " 님으로 로그인되어 있습니다");
+}).catch(() => {});
+
+function quick(text) { input.value = text; form.requestSubmit(); }
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const message = input.value.trim();
+  if (!message) return;
+  add("msg user", message);
+  input.value = "";
+  send.disabled = true;
+  const thinking = add("trace", "생각 중…");
+  let step = null;                             // 지금 진행 중인 위임 줄
+
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: sessionId, message }),
+    });
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      let idx;
+      while ((idx = buf.indexOf("\n\n")) >= 0) {
+        const line = buf.slice(0, idx).trim();
+        buf = buf.slice(idx + 2);
+        if (!line.startsWith("data:")) continue;
+        const ev = JSON.parse(line.slice(5));
+        if (ev.type === "delegate") {          // 위임이 올 때마다 한 줄씩 쌓는다
+          thinking.remove();
+          finish(step);
+          step = { agent: ev.agent, div: trace(ev.agent, "확인하고 있어요…") };
+        } else if (ev.type === "answer") {
+          thinking.remove();
+          finish(step);
+          add("msg bot", ev.text);
+        }
+      }
+    }
+  } catch (err) {
+    thinking.remove();
+    add("msg bot", "연결에 문제가 생겼어요. 서버가 켜져 있는지 확인해 주세요.");
+  } finally {
+    send.disabled = false;
+    input.focus();
+  }
+});
+</script>
+</body>
+</html>

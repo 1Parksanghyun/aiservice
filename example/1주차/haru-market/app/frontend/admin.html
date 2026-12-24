@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하루마켓 상담원 화면</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --green:#16a34a; --green-dark:#15803d; --ink:#1c1c1c; --sub:#6b7280; --line:#e5e7eb; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:'Pretendard','Apple SD Gothic Neo',sans-serif; background:#f4f6f4; color:var(--ink); }
+  header { background:#1f2937; color:#fff; padding:14px 20px; display:flex; align-items:baseline; gap:12px; }
+  header .t { font-weight:700; font-size:16px; }
+  header .s { font-size:12px; opacity:.75; }
+  main { max-width:860px; margin:0 auto; padding:20px 16px 60px; }
+  h2 { font-size:15px; margin:22px 0 10px; }
+  h2 span { color:var(--sub); font-weight:400; font-size:13px; margin-left:6px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .card .id { font-weight:700; color:var(--green-dark); margin-right:8px; }
+  .card .meta { font-size:12px; color:var(--sub); margin-top:4px; }
+  .card .detail { margin-top:6px; font-size:14px; line-height:1.5; }
+  .badge { display:inline-block; font-size:11.5px; padding:2px 9px; border-radius:999px; background:#f1f3f5; color:#374151; }
+  .badge.wait { background:#fef3c7; color:#92400e; }
+  .badge.ok { background:#dcfce7; color:#166534; }
+  .badge.no { background:#fee2e2; color:#991b1b; }
+  .btns { margin-top:10px; display:flex; gap:8px; }
+  button { font:inherit; font-size:13px; font-weight:700; border-radius:8px; padding:7px 16px; cursor:pointer; border:1px solid var(--line); background:#fff; }
+  button.approve { background:var(--green); border-color:var(--green); color:#fff; }
+  .empty { color:var(--sub); font-size:13px; padding:6px 2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="t">하루마켓 상담원 화면</div>
+  <div class="s">에이전트가 올린 승인 요청을 결정하고, 넘겨받은 문의를 봅니다</div>
+</header>
+<main>
+  <h2>승인 대기 <span>환불·주문 취소는 사람이 승인해야 처리됩니다</span></h2>
+  <div id="pending"></div>
+  <h2>처리 내역 <span>에이전트가 직접 처리했거나 승인이 끝난 요청</span></h2>
+  <div id="done"></div>
+  <h2>넘겨받은 문의 <span>에이전트가 처리하지 못해 접수한 티켓</span></h2>
+  <div id="tickets"></div>
+</main>
+<script>
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function badge(status) {
+  const cls = status === "승인대기" ? "wait" : status === "반려" ? "no" : "ok";
+  return el("span", "badge " + cls, status);
+}
+function formatWon(text) {
+  return String(text ?? "").replace(/\d[\d,]*(?=\s*원)/g, (amount) =>
+    amount.replaceAll(",", "").replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+}
+function actionCard(a, withButtons) {
+  const card = el("div", "card");
+  const top = el("div");
+  top.append(el("span", "id", a.action_id), el("span", "badge", a.type), " ", badge(a.status));
+  card.append(top, el("div", "detail", formatWon(a.detail)),
+              el("div", "meta", `주문 ${a.order_id} · 고객 ${a.customer_name || "고객 정보 없음"} (${a.customer_id}) · ${a.created_at}`));
+  if (withButtons) {
+    const btns = el("div", "btns");
+    const yes = el("button", "approve", "승인");
+    const no = el("button", "", "반려");
+    yes.onclick = () => decide(a.action_id, true);
+    no.onclick = () => decide(a.action_id, false);
+    btns.append(yes, no);
+    card.append(btns);
+  }
+  return card;
+}
+function fill(box, items, make, emptyText) {
+  box.textContent = "";
+  if (!items.length) { box.append(el("div", "empty", emptyText)); return; }
+  items.forEach((x) => box.append(make(x)));
+}
+async function decide(id, approve) {
+  await fetch("/api/approvals/" + id, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ approve }),
+  });
+  load();
+}
+async function load() {
+  const [actions, tickets] = await Promise.all([
+    fetch("/api/actions").then((r) => r.json()),
+    fetch("/api/tickets").then((r) => r.json()),
+  ]);
+  fill(document.getElementById("pending"), actions.filter((a) => a.status === "승인대기"),
+       (a) => actionCard(a, true), "승인을 기다리는 요청이 없습니다.");
+  fill(document.getElementById("done"), actions.filter((a) => a.status !== "승인대기").reverse(),
+       (a) => actionCard(a, false), "처리 내역이 없습니다.");
+  fill(document.getElementById("tickets"), tickets.slice().reverse(), (t) => {
+    const card = el("div", "card");
+    const top = el("div");
+    top.append(el("span", "id", t.ticket_id), el("span", "badge", t.category));
+    card.append(top, el("div", "detail", formatWon(t.summary)),
+                el("div", "meta", `고객 ${t.customer_name} (${t.customer_id}) · ${t.created_at}`));
+    return card;
+  }, "넘겨받은 문의가 없습니다.");
+}
+load();
+setInterval(load, 3000);      // 3초마다 새로 고친다 — 채팅에서 요청이 들어오면 곧 보인다
+</script>
+</body>
+</html>
