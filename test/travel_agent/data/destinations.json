@@ -1,0 +1,32 @@
+[
+  {
+    "city_id": "jeju",
+    "city": "제주",
+    "tags": [
+      "자연",
+      "휴양"
+    ],
+    "meal_cost_per_person_day": 30000,
+    "local_transport_per_person_day": 20000
+  },
+  {
+    "city_id": "busan",
+    "city": "부산",
+    "tags": [
+      "바다",
+      "미식"
+    ],
+    "meal_cost_per_person_day": 35000,
+    "local_transport_per_person_day": 12000
+  },
+  {
+    "city_id": "gyeongju",
+    "city": "경주",
+    "tags": [
+      "역사",
+      "문화"
+    ],
+    "meal_cost_per_person_day": 28000,
+    "local_transport_per_person_day": 10000
+  }
+]

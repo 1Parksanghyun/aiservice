@@ -1,0 +1,44 @@
+[
+  {
+    "city_id": "jeju",
+    "name": "제주 economy 숙소",
+    "tier": "economy",
+    "room_price_per_night": 80000,
+    "room_capacity": 2
+  },
+  {
+    "city_id": "jeju",
+    "name": "제주 standard 숙소",
+    "tier": "standard",
+    "room_price_per_night": 140000,
+    "room_capacity": 2
+  },
+  {
+    "city_id": "busan",
+    "name": "부산 economy 숙소",
+    "tier": "economy",
+    "room_price_per_night": 70000,
+    "room_capacity": 2
+  },
+  {
+    "city_id": "busan",
+    "name": "부산 standard 숙소",
+    "tier": "standard",
+    "room_price_per_night": 120000,
+    "room_capacity": 2
+  },
+  {
+    "city_id": "gyeongju",
+    "name": "경주 economy 숙소",
+    "tier": "economy",
+    "room_price_per_night": 60000,
+    "room_capacity": 2
+  },
+  {
+    "city_id": "gyeongju",
+    "name": "경주 standard 숙소",
+    "tier": "standard",
+    "room_price_per_night": 100000,
+    "room_capacity": 2
+  }
+]

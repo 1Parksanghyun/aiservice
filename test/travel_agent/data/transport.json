@@ -1,0 +1,20 @@
+[
+  {
+    "origin": "서울",
+    "city_id": "jeju",
+    "mode": "항공",
+    "round_trip_per_person": 120000
+  },
+  {
+    "origin": "서울",
+    "city_id": "busan",
+    "mode": "KTX",
+    "round_trip_per_person": 120000
+  },
+  {
+    "origin": "서울",
+    "city_id": "gyeongju",
+    "mode": "KTX",
+    "round_trip_per_person": 100000
+  }
+]

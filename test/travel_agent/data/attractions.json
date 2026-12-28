@@ -1,0 +1,110 @@
+[
+  {
+    "attraction_id": "A01",
+    "city_id": "jeju",
+    "name": "성산일출봉",
+    "category": "자연",
+    "fee_per_person": 5000,
+    "duration_hours": 2,
+    "area": "동부"
+  },
+  {
+    "attraction_id": "A02",
+    "city_id": "jeju",
+    "name": "섭지코지",
+    "category": "자연",
+    "fee_per_person": 0,
+    "duration_hours": 2,
+    "area": "동부"
+  },
+  {
+    "attraction_id": "A03",
+    "city_id": "jeju",
+    "name": "함덕해수욕장",
+    "category": "휴양",
+    "fee_per_person": 0,
+    "duration_hours": 2,
+    "area": "북부"
+  },
+  {
+    "attraction_id": "A04",
+    "city_id": "jeju",
+    "name": "동문시장",
+    "category": "미식",
+    "fee_per_person": 0,
+    "duration_hours": 1,
+    "area": "북부"
+  },
+  {
+    "attraction_id": "A05",
+    "city_id": "busan",
+    "name": "해운대",
+    "category": "바다",
+    "fee_per_person": 0,
+    "duration_hours": 2,
+    "area": "동부"
+  },
+  {
+    "attraction_id": "A06",
+    "city_id": "busan",
+    "name": "동백섬",
+    "category": "자연",
+    "fee_per_person": 0,
+    "duration_hours": 1,
+    "area": "동부"
+  },
+  {
+    "attraction_id": "A07",
+    "city_id": "busan",
+    "name": "감천문화마을",
+    "category": "문화",
+    "fee_per_person": 0,
+    "duration_hours": 2,
+    "area": "서부"
+  },
+  {
+    "attraction_id": "A08",
+    "city_id": "busan",
+    "name": "자갈치시장",
+    "category": "미식",
+    "fee_per_person": 0,
+    "duration_hours": 2,
+    "area": "서부"
+  },
+  {
+    "attraction_id": "A09",
+    "city_id": "gyeongju",
+    "name": "불국사",
+    "category": "역사",
+    "fee_per_person": 0,
+    "duration_hours": 2,
+    "area": "동부"
+  },
+  {
+    "attraction_id": "A10",
+    "city_id": "gyeongju",
+    "name": "석굴암",
+    "category": "역사",
+    "fee_per_person": 0,
+    "duration_hours": 2,
+    "area": "동부"
+  },
+  {
+    "attraction_id": "A11",
+    "city_id": "gyeongju",
+    "name": "대릉원",
+    "category": "역사",
+    "fee_per_person": 3000,
+    "duration_hours": 2,
+    "area": "중심"
+  },
+  {
+    "attraction_id": "A12",
+    "city_id": "gyeongju",
+    "name": "첨성대",
+    "category": "문화",
+    "fee_per_person": 0,
+    "duration_hours": 1,
+    "area": "중심"
+  }
+]

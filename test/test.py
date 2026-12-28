@@ -52,4 +52,7 @@ super_agent = Agent(
 
 # 3. 실행 (Runner가 툴 호출 -> 결과 전달 -> 최종 답변까지 자동 처리)
 result = Runner.run_sync(super_agent, "청주 습도와 날씨는 어때?")
+print("====== 결과 ======")
 print(result.final_output)
+print("====== 도구 호출 ======")
+print(result.new_items)  # 각 툴 호출 결과 확인

@@ -1,0 +1,12 @@
+[
+  {
+    "ticket_id": "T00001",
+    "created_at": "2026-12-28 11:40",
+    "customer_id": "C001",
+    "customer_name": "김*준",
+    "category": "계정결제",
+    "summary": "카드 결제가 계속 실패해 해결 및 상담원 연결을 요청함",
+    "urgency": "보통",
+    "status": "접수"
+  }
+]

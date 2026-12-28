@@ -48,8 +48,9 @@ CLASSIFY_SYSTEM = """당신은 하루마켓 고객 문의 분류기입니다.
 
 [긴급도 기준]
 - 높음: 배송 지연 • 결제 오류처럼 문제가 이미 생겼거나, 재촉하거나, 사람을 요구하는 문의
-- 보통: 환불 • 교환 • 변경처럼 처리를 요청하는 문의
-- 낮음: 상품 정보 • 이용 방법 • 정책을 단순히 묻는 문의"""
+- 보통: 환불 • 교환 • 변경처럼 처리를 요청 또는 주문 현황을 묻는 문의
+- 낮음: 상품 정보 • 이용 방법 • 정책을 단순히 묻는 문의
+- 긴급도는 높은 순서를 우선시 하여 적용함"""
 
 
 def classify(inquiry: str) -> IntentResult:
@@ -68,6 +69,8 @@ def classify(inquiry: str) -> IntentResult:
 
     # parsed가 비면(거절 응답, 토큰 초과 등) 원문 JSON을 직접 검증해 실패를 처리한다.
     return IntentResult.model_validate_json(response.output_text)
+
+
 
 
 if __name__ == "__main__":
