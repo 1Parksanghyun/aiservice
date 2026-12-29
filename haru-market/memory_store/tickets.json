@@ -8,5 +8,35 @@
     "summary": "카드 결제가 계속 실패해 해결 및 상담원 연결을 요청함",
     "urgency": "보통",
     "status": "접수"
+  },
+  {
+    "ticket_id": "T00002",
+    "created_at": "2026-12-29 10:55",
+    "customer_id": "C005",
+    "customer_name": "최*우",
+    "category": "환불교환",
+    "summary": "고객이 본인 주문 전체에 대한 전액 환불 처리를 요청함. 환불 가능 여부 및 처리 절차 확인 요청",
+    "urgency": "보통",
+    "status": "접수"
+  },
+  {
+    "ticket_id": "T00003",
+    "created_at": "2026-12-29 11:00",
+    "customer_id": "C005",
+    "customer_name": "최*우",
+    "category": "환불교환",
+    "summary": "고객이 본인 전체 주문의 전액 환불을 요청함. 주문별 환불 가능 여부 확인 및 안내 요청",
+    "urgency": "보통",
+    "status": "접수"
+  },
+  {
+    "ticket_id": "T00004",
+    "created_at": "2026-12-29 11:01",
+    "customer_id": "C005",
+    "customer_name": "최*우",
+    "category": "환불교환",
+    "summary": "고객이 본인 전체 주문의 전액 환불을 요청함. 환불 가능 여부와 절차 확인 후 안내 요청",
+    "urgency": "보통",
+    "status": "접수"
   }
 ]
