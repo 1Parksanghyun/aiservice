@@ -224,9 +224,6 @@ class LocalPlaywrightComputer(AsyncComputer):
         await self._page.goto(url, wait_until="domcontentloaded")
         return f"{self._page.url} 로 이동했습니다."
 
-    
-    
-
 
 def on_safety_check(check) -> bool:
     """민감한 작업 감지 시 터미널에서 사용자 승인 요청"""
@@ -275,7 +272,7 @@ async def main():
 
         result = await Runner.run(
             agent,
-            "spotify 에 접속해서 현재 유행하는 노래 10가지를 알려줘",
+            "사람들에게 가장 평가가 나쁜 과일 3가지를 알려줘. 왜 평가가 나쁜지 설명해야 해",
             max_turns=15,
         )
         print("\n=== 최종 결과 ===")
